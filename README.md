@@ -7,7 +7,7 @@ Ce dépôt ne contient que les versions compilées. Site : https://toutmx.com �
 ## Installation
 
 ```bash
-curl -fsSL https://toutmx.com/install.sh | sudo sh -s -- --channel dev
+curl -fsSL https://toutmx.com/install | sudo sh -s -- --channel dev
 ```
 
 Puis ouvrez `https://<serveur>:9543` : l'assistant d'installation démarre.
