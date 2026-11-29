@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installation de ToutMX.
-#   curl -fsSL https://toutmx.com/install.sh | sudo sh
-#   curl -fsSL https://toutmx.com/install.sh | sudo sh -s -- --channel dev
+#   curl -fsSL https://toutmx.com/install | sudo sh
+#   curl -fsSL https://toutmx.com/install | sudo sh -s -- --channel dev
 set -eu
 
 CHANNEL=stable
