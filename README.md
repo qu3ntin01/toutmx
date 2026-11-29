@@ -1,6 +1,6 @@
 # ToutMX — canal `dev`
 
-Version **0.2.0-dev.20261128**. Panel auto-hébergé pour administrer une architecture mail professionnelle.
+Version **0.3.0-dev.20261129**. Panel auto-hébergé pour administrer une architecture mail professionnelle.
 
 Ce dépôt ne contient que les versions compilées. Site : https://toutmx.com — documentation : https://docs.toutmx.com
 
@@ -24,3 +24,7 @@ Systèmes : Debian 12 et 13, Ubuntu 22.04 et 24.04, AlmaLinux et Rocky Linux 9 e
 | `install.sh` | Script d'installation |
 
 Vérification manuelle : `sha256sum -c SHA256SUMS`.
+
+## Signature
+
+Cette version n'est pas signée : `manifest.json` indique `"signed": false` et le script d'installation ne vérifie que les sommes SHA-256. Quand une version est signée, `SHA256SUMS.sig` (Ed25519) et `release-key.pub` sont publiés ici et le script vérifie la signature avant d'installer.
