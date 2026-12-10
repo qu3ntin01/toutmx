@@ -1,6 +1,6 @@
 # ToutMX — canal `dev`
 
-Version **0.4.0-dev.20261209**. Panel auto-hébergé pour administrer une architecture mail professionnelle.
+Version **0.5.0-dev.20261210**. Panel auto-hébergé pour administrer une architecture mail professionnelle.
 
 Ce dépôt ne contient que les versions compilées. Site : https://toutmx.com — documentation : https://docs.toutmx.com
 
