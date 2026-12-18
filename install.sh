@@ -1,13 +1,6 @@
 #!/bin/sh
-# Installation de ToutMX.
-#   curl -fsSL https://toutmx.com/install | sudo sh
-#   curl -fsSL https://toutmx.com/install | sudo sh -s -- --channel dev
-#   … | sudo sh -s -- --waf                       derrière ToutWAF, sur la même machine
-#   … | sudo sh -s -- --waf --listen 10.0.0.5:9543 --trusted-proxies 10.0.0.2
 set -eu
 
-# Clé publique de signature des versions (Ed25519, PEM), inscrite à la construction.
-# Vide : cette archive n'est pas signée, seules les sommes SHA-256 sont vérifiées.
 RELEASE_PUBKEY=""
 
 CHANNEL=stable
@@ -37,7 +30,6 @@ while [ $# -gt 0 ]; do
 done
 if [ "$WAF" -eq 1 ] && [ -z "$LISTEN" ]; then LISTEN="127.0.0.1:9543"; fi
 case "$CHANNEL" in stable|dev) ;; *) echo "canal inconnu : $CHANNEL" >&2; exit 2 ;; esac
-# Dépôt principal, puis dépôt de secours.
 [ -n "$BASES" ] || BASES="https://repo.qu3ntin.com/toutmx/toutmx/-/raw/$CHANNEL https://raw.githubusercontent.com/qu3ntin01/toutmx/$CHANNEL"
 
 [ "$(id -u)" -eq 0 ] || { echo "Ce script doit être lancé en root (sudo)." >&2; exit 1; }
@@ -59,7 +51,6 @@ for BASE in $BASES; do
   if curl -fsSL "$BASE/$FILE" -o "$TMP/$FILE" && curl -fsSL "$BASE/SHA256SUMS" -o "$TMP/SHA256SUMS"; then OK=1; break; fi
 done
 [ "$OK" -eq 1 ] || { echo "Téléchargement impossible." >&2; exit 1; }
-# Signature Ed25519 du fichier des sommes, quand la version est signée.
 verify_signature() {
   [ -n "$RELEASE_PUBKEY" ] || return 2
   command -v openssl >/dev/null || return 3
@@ -87,7 +78,6 @@ systemctl stop toutmx 2>/dev/null || true
 install -m 0755 "$TMP/toutmx/toutmx" /usr/local/bin/toutmx
 install -m 0755 "$TMP/toutmx/toutmx-engine" /usr/local/bin/toutmx-engine
 [ -f /etc/toutmx/toutmx.env ] || install -m 0640 "$TMP/toutmx/toutmx.env.example" /etc/toutmx/toutmx.env
-# Écrit ou remplace une variable dans /etc/toutmx/toutmx.env.
 set_env() {
   F=/etc/toutmx/toutmx.env
   grep -v "^#\{0,1\}$1=" "$F" > "$F.tmp" 2>/dev/null || true
@@ -98,11 +88,9 @@ if [ -n "$LISTEN" ]; then set_env TOUTMX_LISTEN "$LISTEN"; fi
 if [ "$WAF" -eq 1 ]; then
   case "$LISTEN" in
     127.*|localhost:*|\[::1\]:*)
-      # Même machine que ToutWAF : le trafic ne quitte pas l'hôte, TLS est terminé par ToutWAF.
       set_env TOUTMX_TLS off
       [ -n "$PROXIES" ] || PROXIES="127.0.0.0/8,::1" ;;
     *)
-      # Autre machine : la console reste en HTTPS sur son adresse privée.
       [ -n "$PROXIES" ] || echo "Attention : indiquez l'adresse de ToutWAF avec --trusted-proxies pour que la console voie l'adresse réelle des clients." >&2 ;;
   esac
 fi
