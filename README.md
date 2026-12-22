@@ -1,6 +1,6 @@
 # ToutMX — canal `stable`
 
-Version **1.0.0**. Panel auto-hébergé pour administrer une architecture mail professionnelle.
+Version **1.0.1**. Panel auto-hébergé pour administrer une architecture mail professionnelle.
 
 Ce dépôt ne contient que les versions compilées. Site : https://toutmx.com — documentation : https://docs.toutmx.com
 
@@ -14,8 +14,8 @@ Puis ouvrez `https://<serveur>:9543` : l'assistant d'installation démarre.
 
 ## Ce qui est validé
 
-La pile **Postfix + Dovecot + Rspamd** sur **Debian 12 (amd64)** est validée de bout en bout sur une installation réelle : envoi et réception, alias, signature DKIM, filtres Sieve, sauvegarde, rapports DMARC.
-L'installateur reconnaît aussi Debian 13, Ubuntu 22.04 et 24.04, AlmaLinux et Rocky Linux 9 et 10, ainsi que l'architecture arm64 : ces cibles sont compilées mais ne sont pas encore validées sur une machine réelle.
+La pile **Postfix + Dovecot + Rspamd** est validée de bout en bout sur des installations réelles (amd64) : **Debian 12 et 13, Ubuntu 24.04, AlmaLinux 9** : envoi et réception, alias, signature DKIM, filtres Sieve, sauvegarde, rapports DMARC.
+L'installateur reconnaît aussi Ubuntu 22.04, Rocky Linux 9 et 10, AlmaLinux 10 et l'architecture arm64 : ces cibles sont compilées mais pas encore validées sur une machine réelle.
 
 ## Fichiers
 
